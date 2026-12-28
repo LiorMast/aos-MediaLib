@@ -167,6 +167,21 @@ secondary exception is suppressed. A `commitRequested` flag distinguishes the pa
 Change notifications (`notifyAllContentUri()`) are only sent when data was actually
 committed (`result > 0` / `result != null`).
 
+### 4.3 A folder scan only touches the rows of its folder
+
+`performScan` reads the known rows of the scanned folder with `LIKE`, and deletes those whose file it
+did not find. The path goes through `escapeLike()` and the query has `ESCAPE '\'`: unescaped, the `_`
+of `tv_shows/` stands for any character, so its scan also took the rows of `tv-shows/` and deleted
+them, with their watch counts. Enforced by
+`NetworkScannerServiceVideoTest.scanningAFolderLeavesTheVideosOfALookalikeFolder`.
+
+### 4.4 Scans the app starts by itself while browsing (phone/tablet)
+
+A folder page (`BrowserByNetwork` in the Video module) that lists a video with no row in the library
+sends a standalone scan of that folder when it is an indexed folder or inside one. `NewVideosTracker`
+asks once per video and per process, since the scanner leaves some files out for good (samples,
+folders with a `.nomedia` file), and a scan already running puts the request off until it ends.
+
 ## 5. Full-disk / IO degradation
 
 `NetworkScannerServiceVideo.performScan` classifies database failures:

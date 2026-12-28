@@ -139,9 +139,12 @@ Class command:
 
 - `com.archos.mediaprovider.video.NetworkScannerServiceVideoTest.duplicateQueuedRequestReleasesItsBatchSlot`
 - `com.archos.mediaprovider.video.NetworkScannerServiceVideoTest.uncheckedScanFailureStillCompletesBatch`
+- `com.archos.mediaprovider.video.NetworkScannerServiceVideoTest.scanningAFolderLeavesTheVideosOfALookalikeFolder`
 
-These tests exercise service request and completion accounting. They do not
-perform a real network scan.
+The first two exercise service request and completion accounting. The last one
+scans a local folder into a real provider: the row of a file that is gone goes,
+the ones of a folder whose name only differs where the scanned one has a `_` stay
+(`SCANNING.md` 4.3). None performs a real network scan.
 
 ### Video provider transactions
 
