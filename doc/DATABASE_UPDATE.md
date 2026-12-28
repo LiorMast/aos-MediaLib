@@ -481,9 +481,10 @@ otherwise leave the column out of the view without any error.
   thread as `writeVideoInfo`. `writeVideoInfo` and `VideoDbInfo` do not carry the
   count, so a periodic save of the playback state can never overwrite it.
 - What counts as a watch is decided by `WatchCountTracker` in the Video module:
-  more than a minute actually played, or 90% of a video of a minute or less;
-  once per playback, never in Private Mode. An external player only reports
-  whether the video finished, and counts then.
+  every playback the user starts counts once, as soon as it plays; the next
+  video of a playlist or folder, or a repeat, started by itself does not, nor
+  does unpausing. Never in Private Mode. An external player launch counts at
+  once.
 - Sorting by the count (`ORDER BY IFNULL(Archos_watchCount, 0) ...`) works on any
   query of the `video` view.
 - `MediaLibraryBackupService.importMediaLibrary` accepts a backup only when its
